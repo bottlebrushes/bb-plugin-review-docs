@@ -124,7 +124,7 @@ export function ReviewDocTab({
       ? { old: data.oldContent, new: data.newContent }
       : undefined;
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4">
+    <div className="flex h-full min-h-0 flex-col gap-2 overflow-y-auto p-4">
       <div className="flex items-center gap-2">
         <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
           {data.previousPath === null
@@ -144,7 +144,7 @@ export function ReviewDocTab({
         Against {data.base} ({data.baseRef.slice(0, 8)}), saved{" "}
         {pinnedTime(data.pinnedAt)}.
       </p>
-      <div className="overflow-clip rounded-lg border border-border bg-background">
+      <div className="shrink-0 overflow-clip rounded-lg border border-border bg-background">
         <Diff
           patch={data.patch}
           path={data.path}
