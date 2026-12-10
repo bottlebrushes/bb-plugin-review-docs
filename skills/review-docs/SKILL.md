@@ -1,6 +1,6 @@
 ---
 name: review-docs
-description: Post the documents a human must review (a spec diff, an implementation plan, any changed file) as chat links that open each file's diff in bb's side panel, readable while the workspace's machine is suspended. Use whenever you ask the user to read or approve changed files, such as a spec and plan approval request.
+description: Post documents for the user to read (a spec diff, an implementation plan, any changed file) as chat links that open each file's diff in bb's side panel, readable while the workspace's machine is suspended. Use whenever your reply points the user to changed files, such as the spec and plan in your first reply on a task.
 ---
 
 # Review docs
