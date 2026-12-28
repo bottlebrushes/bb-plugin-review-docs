@@ -8,7 +8,7 @@
   },
   "bb": {
     "name": "Review Docs",
-    "description": "Agents pin the documents you must review (a spec diff, a plan) and post them as links in chat. Clicking a link opens that document's diff in bb's diff viewer, read from the bb server, so it works while the workspace's machine is suspended.",
+    "description": "Agents post the specs and plans you must read as chat links. Each opens the file's diff, even while its machine is asleep.",
     "branding": {
       "icon": "FileDiff"
     },
@@ -45,9 +45,28 @@
     "tailwind-merge": "^3.7.0",
     "vaul": "^1.1.2"
   },
-  "description": "Pin a thread's review documents (spec, plan) on the bb server and link them in chat; each link opens the document's diff in the side panel, also while the machine is suspended.",
+  "description": "Agents post the specs and plans you must read as chat links. Each opens the file's diff, even while its machine is asleep.",
   "scripts": {
     "build": "bb plugin build .",
     "typecheck": "tsc -p ."
+  },
+  "license": "MIT",
+  "author": "bottlebrushes",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bottlebrushes/bb-plugin-review-docs.git"
+  },
+  "keywords": [
+    "bb-plugin",
+    "review",
+    "diff",
+    "docs",
+    "specs"
+  ],
+  "bbMarketplace": {
+    "category": "code-and-reviews",
+    "secondaryCategories": [
+      "thread-content"
+    ]
   }
 }
