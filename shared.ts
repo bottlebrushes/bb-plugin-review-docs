@@ -1,4 +1,3 @@
-import { defineRpcContract } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 
 export const REVIEW_DOC_ID = /^rd_[A-Za-z0-9_-]{8,40}$/;
@@ -29,7 +28,9 @@ export type ReviewDoc = z.infer<typeof reviewDocSchema>;
 
 const idInput = z.object({ id: z.string().regex(REVIEW_DOC_ID) }).strict();
 
-export const reviewDocsContract = defineRpcContract({
+// A plain object, not defineRpcContract(): the app bundle includes this file, and Git installs
+// have no @get-bb/plugin-sdk to bundle.
+export const reviewDocsContract = {
   summary: {
     experimental_description:
       "Path, change kind and line counts of one pinned review document, or null when no document has that id.",
@@ -42,7 +43,7 @@ export const reviewDocsContract = defineRpcContract({
     input: idInput,
     output: reviewDocSchema.nullable(),
   },
-});
+};
 
 export function basename(path: string): string {
   const index = path.lastIndexOf("/");
